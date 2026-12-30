@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // site estático: a Cloudflare só serve os arquivos gerados pelo Nuxt
+  "name": "portfolio-2027",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./.output/public",
+    "not_found_handling": "404-page"
+  }
+}

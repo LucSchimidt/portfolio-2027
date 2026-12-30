@@ -1,0 +1,77 @@
+/* computador dos anos 90: janelas com relevo, barra de tarefas e código */
+:root {
+  --aluminio: #cfcdc6;
+  --painel: #e9e7e1;
+  --papel: #f8f7f2;
+  --grafite: #1b1a17;
+  --chumbo: #46443e;
+  --filete: #77746c;
+  --laranja: #a83c0a;
+  --laranja-fundo: #6e2605;
+  --branco: #fff;
+  --ambar: #f2b441;
+  --led: #d9540f;
+
+  --display: 'Archivo Variable', Archivo, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --radius-key: 0px;
+  --gutter: clamp(12px, 4vw, 48px);
+  --deck-h: 68px;
+  /* relevo clássico: luz em cima e à esquerda, sombra embaixo e à direita */
+  --alto: inset 1px 1px 0 #fff, inset -1px -1px 0 #1b1a17, inset 2px 2px 0 #eceae4, inset -2px -2px 0 #8b887f;
+  --fundo: inset 1px 1px 0 #6b685f, inset -1px -1px 0 #fff, inset 2px 2px 0 #1b1a17;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; padding-bottom: calc(var(--deck-h) + env(safe-area-inset-bottom));
+  background: radial-gradient(rgba(27,26,23,.07) 1px, transparent 1.5px) 0 0 / 8px 8px, #d8d6d0;
+  color: var(--grafite); font: 400 16px/1.55 var(--sans);
+}
+a { color: var(--laranja); }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-stretch: 125%; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.25rem, 4.5vw, 1.5rem); line-height: 1.15; font-weight: 800; }
+h3 { font-size: 1.125rem; line-height: 1.2; font-weight: 700; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px dashed var(--laranja); outline-offset: 2px; }
+
+.wrap { width: min(100%, 1120px); margin-inline: auto; padding-inline: var(--gutter); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 48px; align-content: start; }
+.label { font: 600 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.muted { color: var(--chumbo); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 2px 8px; background: var(--papel); box-shadow: var(--fundo); font: 400 12px/1.8 var(--mono); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%;
+  min-height: 44px; padding: 6px 20px; border: 0; background: var(--painel); color: var(--grafite); box-shadow: var(--alto);
+  font: 600 14px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; text-align: center;
+}
+.btn-primary { background: var(--laranja); color: var(--branco); box-shadow: inset 1px 1px 0 #f2a57f, inset -1px -1px 0 #1b1a17, inset -2px -2px 0 var(--laranja-fundo); }
+.btn:active, .btn[aria-pressed='true'] { box-shadow: var(--fundo); }
+.btn:disabled { opacity: .45; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--painel); padding: 12px; }
+
+/* cursor próprio: só entra quando o JS confirma que há mouse */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor :is(input, textarea) { cursor: text !important; caret-color: var(--laranja); }
+
+/* a transição congela a tela enquanto roda: precisa ser curta */
+::view-transition-group(*) { animation-duration: .28s; animation-timing-function: steps(7, end); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
+::view-transition-group(deck) { z-index: 10; animation: none; }
+::view-transition-old(deck) { display: none; }
+::view-transition-new(deck) { animation: none; }
+
+@media (max-width: 420px) { .row > .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
