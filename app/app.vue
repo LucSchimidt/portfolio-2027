@@ -19,6 +19,7 @@ useHead(() => ({
     <span class="muted">© 2027</span>
   </footer>
   <SourceDeck :t="t" />
+  <CommandPalette />
   <CursorDot />
 </template>
 

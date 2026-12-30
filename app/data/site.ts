@@ -20,6 +20,7 @@ const en = {
   skip: 'Skip to content',
   deck: { home: 'Home', label: 'Pages', previous: 'Previous', next: 'Next' },
   crate: { open: 'Open', back: 'Back to the folder', sideA: 'problem.md', sideB: 'solution.md', hint: 'Pick a disk to preview it, click again to open' },
+  palette: { close: 'Close', open: 'Search', title: 'Go to', placeholder: 'Type a page name', empty: 'No page found.', hint: '↑↓ move · Enter open · Esc close' },
   nav: { services: 'Services', work: 'Work', about: 'About', blog: 'Blog', contact: 'Contact' },
   hero: {
     kicker: 'Software engineer · Brazil · Remote',
@@ -113,6 +114,7 @@ const pt: typeof en = {
   skip: 'Ir para o conteúdo',
   deck: { home: 'Início', label: 'Páginas', previous: 'Anterior', next: 'Próximo' },
   crate: { open: 'Abrir', back: 'Voltar à pasta', sideA: 'problema.md', sideB: 'solucao.md', hint: 'Escolha um disquete para ver e clique de novo para abrir' },
+  palette: { close: 'Fechar', open: 'Buscar', title: 'Ir para', placeholder: 'Digite o nome da página', empty: 'Nenhuma página encontrada.', hint: '↑↓ mover · Enter abrir · Esc fechar' },
   nav: { services: 'Serviços', work: 'Projetos', about: 'Sobre', blog: 'Blog', contact: 'Contato' },
   hero: {
     kicker: 'Schimidt Soluções de Tecnologia',
