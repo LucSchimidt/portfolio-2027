@@ -6,8 +6,8 @@ export const contact = {
 }
 
 const stacks = {
-  web: ['Nuxt', 'Vue', 'TypeScript', 'FastAPI', 'Django', 'NestJS'],
-  ai: ['RAG', 'LangGraph', 'LangChain', 'pgvector'],
+  product: ['Nuxt', 'Vue', 'TypeScript', 'FastAPI', 'Supabase', 'RAG', 'pgvector'],
+  agents: ['Claude Code', 'Skills', 'LangGraph', 'LangChain', 'GitHub Actions'],
   api: ['REST', 'Python', 'Node.js', 'PostgreSQL', 'Supabase'],
   cloud: ['GCP', 'Cloud Run', 'Cloud Storage', 'Functions', 'GitHub Actions', 'Docker']
 }
@@ -15,7 +15,7 @@ const stacks = {
 const en = {
   meta: {
     title: 'Lucas Schimidt · Software engineer',
-    description: 'Senior software engineer building web products, AI features and the GCP infrastructure they run on.'
+    description: 'Senior software engineer building AI products, agents and automations, and the GCP infrastructure they run on.'
   },
   skip: 'Skip to content',
   deck: { home: 'Home', label: 'Pages', previous: 'Previous', next: 'Next' },
@@ -23,7 +23,7 @@ const en = {
   nav: { services: 'Services', work: 'Work', about: 'About', blog: 'Blog', contact: 'Contact' },
   hero: {
     kicker: 'Software engineer · Brazil · Remote',
-    lead: 'I build web products and AI features end to end, and the cloud infrastructure that keeps them running.',
+    lead: 'I build AI products end to end, agents that take work off your team, and the cloud infrastructure that keeps it all running.',
     more: 'You work directly with the person writing the code. I plan with you, ship in small steps you can try, and stay around after launch.',
     primary: 'See the work',
     secondary: 'Get in touch',
@@ -41,10 +41,10 @@ const en = {
     intro: 'Four modules. Use one of them, or all four in the same project.',
     channel: 'Module',
     items: [
-      { name: 'Web products', text: 'You have an idea or a process stuck in spreadsheets. I turn it into a product people use.', list: ['SaaS and multi-tenant platforms', 'Internal tools and dashboards', 'E-learning platforms', 'Planning, interface and back end'], tags: stacks.web },
-      { name: 'AI features', text: 'Assistants and search that answer from your own content, built into your product.', list: ['RAG over your knowledge base', 'Agent workflows with LangGraph', 'Content generation inside the product', 'Vector search on PostgreSQL'], tags: stacks.ai },
-      { name: 'Integrations and data', text: 'Your tools stop living apart. Data moves between them without manual work.', list: ['Third-party and AI APIs', 'REST API design', 'SQL tuning and database analysis', 'Refactoring of legacy code'], tags: stacks.api },
-      { name: 'GCP infrastructure', text: 'Environments, releases and cloud resources set up so shipping is routine.', list: ['Cloud Run services', 'Development, staging and production', 'Storage, Functions, VMs and cloud databases', 'Release pipeline and CI with GitHub Actions'], tags: stacks.cloud }
+      { name: 'AI products', text: 'Anyone can generate a screen with AI. The work is turning it into a system that holds up: real data, access rules and maintenance.', list: ['Web systems and SaaS with AI built in', 'Assistants and search over your own content (RAG)', 'Multi-tenant platforms and internal tools', 'Planning, interface, API and database'], tags: stacks.product },
+      { name: 'GCP infrastructure', text: 'Where the product actually lives. Environments, releases and cloud resources set up so shipping is routine and safe.', list: ['Cloud Run services', 'Development, staging and production', 'Storage, Functions, VMs and cloud databases', 'Release pipeline and CI with GitHub Actions'], tags: stacks.cloud },
+      { name: 'Agents and automation', text: 'AI that does part of the work instead of only answering. Less repetitive work, both in your operation and in your development team.', list: ['Agents for business workflows', 'Custom skills for AI assistants', 'Shared rules for AI-assisted development', 'Automation of reviews, releases and routine tasks'], tags: stacks.agents },
+      { name: 'Integrations and data', text: 'Your tools stop living apart. Data moves between them without manual work.', list: ['Third-party and AI APIs', 'REST API design', 'SQL tuning and database analysis', 'Refactoring of legacy code'], tags: stacks.api }
     ]
   },
   work: {
@@ -52,15 +52,12 @@ const en = {
     intro: 'Each project is a floppy disk. Inside, the problem and what I did about it.',
     side: 'projects',
     placeholder: 'Placeholder',
-    labels: { problem: 'Problem', solution: 'What I did', result: 'Result' },
-    items: [
-      { slug: 'gamertag', name: 'Gamertag', kind: 'Micro-SaaS', problem: 'Gamers have their data spread across several platforms.', solution: 'A public profile that brings it together.', result: 'To be written.', draft: true },
-      { slug: 'project-two', name: 'Project two', kind: 'AI', problem: 'To be written.', solution: 'To be written.', result: 'To be written.', draft: true },
-      { slug: 'project-three', name: 'Project three', kind: 'Web app', problem: 'To be written.', solution: 'To be written.', result: 'To be written.', draft: true }
-    ]
+    labels: { problem: 'Problem', solution: 'What I did' }
   },
   about: {
     title: 'About',
+    careerFile: 'career.txt',
+    cv: { label: 'Download résumé', href: '/cv/lucas-schimidt-resume-en.pdf' },
     text: 'I have been writing software professionally since 2021, for companies in Brazil and clients in the United States, Europe and South Africa. I care about organisation as much as code.',
     more: 'I started on front-end work, spent a year and a half deep in databases and legacy code, then moved to full-stack products. Today I build AI features and look after the cloud they run on.',
     jobs: [
@@ -111,7 +108,7 @@ const en = {
 const pt: typeof en = {
   meta: {
     title: 'Lucas Schimidt · Soluções de tecnologia',
-    description: 'Sistemas web, inteligência artificial e infraestrutura em nuvem sob medida.'
+    description: 'Produtos com IA, agentes, automações e infraestrutura em nuvem sob medida.'
   },
   skip: 'Ir para o conteúdo',
   deck: { home: 'Início', label: 'Páginas', previous: 'Anterior', next: 'Próximo' },
@@ -119,13 +116,13 @@ const pt: typeof en = {
   nav: { services: 'Serviços', work: 'Projetos', about: 'Sobre', blog: 'Blog', contact: 'Contato' },
   hero: {
     kicker: 'Schimidt Soluções de Tecnologia',
-    lead: 'Crio sistemas web, recursos de inteligência artificial e a infraestrutura em nuvem que mantém tudo no ar.',
+    lead: 'Crio produtos com inteligência artificial, agentes que automatizam o trabalho e a infraestrutura em nuvem que mantém tudo no ar.',
     more: 'Você fala direto com quem escreve o código. Planejo com você, entrego em etapas que dá para testar e continuo por perto depois da publicação.',
     primary: 'Ver projetos',
     secondary: 'Pedir orçamento',
     meter: 'Sinal',
     dial: 'Sem digitar: escolha um comando',
-    facts: [['Experiência', '6 anos'], ['Contrato', 'PJ com nota'], ['Base', 'Leme, SP']],
+    facts: [['Experiência', '6 anos'], ['Contrato', 'PJ com nota'], ['Base', 'Campinas, SP']],
     principles: [
       { title: 'Um responsável do início ao fim', text: 'Planejamento, telas, API, banco de dados e publicação com a mesma pessoa. Menos repasse, menos coisa perdida no caminho.' },
       { title: 'IA onde ela se paga', text: 'Trabalho com busca em base de conhecimento em produção. E aviso quando uma consulta simples resolve.' },
@@ -137,10 +134,10 @@ const pt: typeof en = {
     intro: 'Quatro módulos. Use um deles, ou os quatro no mesmo projeto.',
     channel: 'Módulo',
     items: [
-      { name: 'Sistemas web', text: 'Sua ideia ou o processo preso em planilhas vira um sistema que as pessoas usam.', list: ['SaaS e plataformas multiempresa', 'Sistemas internos e painéis', 'Plataformas de ensino', 'Planejamento, telas e servidor'], tags: stacks.web },
-      { name: 'Inteligência artificial', text: 'Assistentes e buscas que respondem com o conteúdo da sua empresa, dentro do seu sistema.', list: ['Busca na base de conhecimento (RAG)', 'Fluxos com agentes usando LangGraph', 'Geração de conteúdo dentro do sistema', 'Busca vetorial no PostgreSQL'], tags: stacks.ai },
-      { name: 'Integrações e dados', text: 'Suas ferramentas param de viver separadas. Os dados passam de uma para outra sem digitação.', list: ['APIs de terceiros e de IA', 'Criação de APIs REST', 'Análise de banco e otimização de SQL', 'Reforma de código antigo'], tags: stacks.api },
-      { name: 'Infraestrutura GCP', text: 'Ambientes, publicação e recursos em nuvem organizados para que entregar vire rotina.', list: ['Serviços no Cloud Run', 'Desenvolvimento, homologação e produção', 'Storage, Functions, VMs e bancos em nuvem', 'Publicação e CI com GitHub Actions'], tags: stacks.cloud }
+      { name: 'Produtos com IA', text: 'Gerar uma tela com IA qualquer um consegue. O trabalho é transformar isso em um sistema que aguenta o uso: dados reais, permissões e manutenção.', list: ['Sistemas web e SaaS com IA por dentro', 'Assistentes e buscas sobre o seu conteúdo (RAG)', 'Plataformas multiempresa e sistemas internos', 'Planejamento, telas, API e banco de dados'], tags: stacks.product },
+      { name: 'Infraestrutura GCP', text: 'É onde o produto vive de verdade. Ambientes, publicação e recursos em nuvem organizados para que entregar seja rotina, sem susto.', list: ['Serviços no Cloud Run', 'Desenvolvimento, homologação e produção', 'Storage, Functions, VMs e bancos em nuvem', 'Publicação e CI com GitHub Actions'], tags: stacks.cloud },
+      { name: 'Agentes e automação', text: 'IA que faz parte do trabalho, em vez de só responder. Menos tarefa repetida, na operação da empresa e no time de desenvolvimento.', list: ['Agentes para processos do negócio', 'Skills sob medida para assistentes de IA', 'Regras compartilhadas para desenvolver com IA', 'Automação de revisões, publicações e tarefas de rotina'], tags: stacks.agents },
+      { name: 'Integrações e dados', text: 'Suas ferramentas param de viver separadas. Os dados passam de uma para outra sem digitação.', list: ['APIs de terceiros e de IA', 'Criação de APIs REST', 'Análise de banco e otimização de SQL', 'Reforma de código antigo'], tags: stacks.api }
     ]
   },
   work: {
@@ -148,15 +145,12 @@ const pt: typeof en = {
     intro: 'Cada projeto é um disquete. Dentro, o problema e o que fiz a respeito.',
     side: 'projetos',
     placeholder: 'Provisório',
-    labels: { problem: 'Problema', solution: 'O que fiz', result: 'Resultado' },
-    items: [
-      { slug: 'gamertag', name: 'Gamertag', kind: 'Micro-SaaS', problem: 'Quem joga tem os dados espalhados em várias plataformas.', solution: 'Um perfil público que reúne tudo.', result: 'A escrever.', draft: true },
-      { slug: 'project-two', name: 'Projeto dois', kind: 'IA', problem: 'A escrever.', solution: 'A escrever.', result: 'A escrever.', draft: true },
-      { slug: 'project-three', name: 'Projeto três', kind: 'Sistema web', problem: 'A escrever.', solution: 'A escrever.', result: 'A escrever.', draft: true }
-    ]
+    labels: { problem: 'Problema', solution: 'O que fiz' }
   },
   about: {
     title: 'Sobre',
+    careerFile: 'carreira.txt',
+    cv: { label: 'Baixar currículo', href: '/cv/lucas-schimidt-curriculo-pt.pdf' },
     text: 'Trabalho com software desde 2021, para empresas no Brasil e clientes nos Estados Unidos, Europa e África do Sul. Levo organização tão a sério quanto código.',
     more: 'Comecei no front-end, passei um ano e meio mergulhado em bancos de dados e código antigo e depois fui para produtos completos. Hoje construo recursos de IA e cuido da nuvem onde eles rodam.',
     jobs: [

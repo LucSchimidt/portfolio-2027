@@ -7,7 +7,11 @@ const infra = computed(() => props.t.about.infra.map(([k, v]) => `${k.toLowerCas
 
 <template>
   <section class="wrap page">
-    <PageHead :path="t.nav.about" :title="t.about.title" :intro="t.about.text" />
+    <PageHead :path="t.nav.about" :title="t.about.title" :intro="t.about.text">
+      <template #action>
+        <a class="btn btn-primary" :href="t.about.cv.href" download><span aria-hidden="true">▼</span>{{ t.about.cv.label }}</a>
+      </template>
+    </PageHead>
     <div class="bio">
       <p class="more">{{ t.about.more }}</p>
       <OsWindow class="photo" title="lucas.jpg" status="1122 × 1402">
@@ -18,10 +22,9 @@ const infra = computed(() => props.t.about.infra.map(([k, v]) => `${k.toLowerCas
     </div>
 
     <div class="cols">
-      <OsWindow title="git log --career">
+      <OsWindow :title="t.about.careerFile">
         <ol>
-          <li v-for="(j, i) in t.about.jobs" :key="j.where">
-            <p class="commit" aria-hidden="true">* commit {{ ['a7f3c1e', '9b2d4f0', '5e8a1c7', '3c6f9a2', '1d0b7e4'][i] }}</p>
+          <li v-for="j in t.about.jobs" :key="j.where">
             <p class="label muted">{{ j.when }}</p>
             <h2>{{ j.where }}</h2>
             <strong>{{ j.role }}</strong>
@@ -59,7 +62,6 @@ img { display: block; width: 100%; height: auto; animation: load 1.4s steps(14, 
 ol { margin: 0; padding: 0; list-style: none; }
 ol li { display: grid; gap: 4px; padding: 0 0 20px 16px; border-left: 2px solid var(--filete); }
 ol li:last-child { padding-bottom: 0; }
-.commit { font: 600 12px var(--mono); color: var(--laranja); }
 .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .yml :deep(.os-body) { padding: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

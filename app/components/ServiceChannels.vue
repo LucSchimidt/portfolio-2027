@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { site } from '~/data/site'
 defineProps<{ t: typeof site.en }>()
-const files = ['web.vue', 'ai.py', 'api.ts', 'infra.yml']
+const files = ['product.vue', 'infra.yml', 'agents.md', 'api.ts']
 </script>
 
 <template>

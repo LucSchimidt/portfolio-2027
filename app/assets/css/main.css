@@ -75,3 +75,16 @@ html.has-cursor :is(input, textarea) { cursor: text !important; caret-color: var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* corpo dos arquivos .md (blog e projetos) */
+.md { font-size: 1.0625rem; line-height: 1.7; }
+.md p { margin: 1em 0; }
+.md h2 { margin: 1.8em 0 .5em; font-size: 1.25rem; }
+/* o título vira âncora: não precisa parecer link */
+.md h2 a { color: inherit; text-decoration: none; }
+.md ul { padding-left: 1.2em; }
+.md li { margin: .4em 0; }
+.md code { font-family: var(--mono); font-size: .9em; background: var(--painel); padding: 1px 4px; }
+.md pre { margin: 1.2em 0; padding: 16px; overflow-x: auto; background: #17161a !important; color: #ece9e2; box-shadow: var(--fundo); font-size: 13px; line-height: 1.7; }
+.md pre code { display: block; width: max-content; min-width: 100%; padding: 0; background: none; font-size: inherit; }
+.md .line { display: block; min-height: 1.7em; }

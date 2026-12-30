@@ -20,7 +20,7 @@ const code = computed(() => {
     `  ${pt ? 'base' : 'timezone'}: ${facts[2]},`,
     "  stack: ['Python', 'TypeScript', 'Vue'],",
     "  cloud: ['GCP', 'Cloud Run'],",
-    "  ai: ['RAG', 'LangGraph']",
+    "  ai: ['RAG', 'LangGraph', 'Agents']",
     '}'
   ].join('\n')
 })

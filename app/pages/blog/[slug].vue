@@ -35,15 +35,4 @@ const date = computed(() => new Date(`${post.value?.date}T12:00:00`).toLocaleDat
 .sheet { min-width: 0; padding: clamp(16px, 5vw, 56px); background: var(--papel); box-shadow: var(--fundo); }
 h1 { margin-block: 12px; font-size: clamp(1.5rem, 5.5vw, 2.5rem); line-height: 1.15; font-weight: 800; }
 .lead { padding-bottom: 20px; border-bottom: 2px solid var(--grafite); font-size: 1.125rem; color: var(--chumbo); }
-.md { font-size: 1.0625rem; line-height: 1.7; }
-.md :deep(p) { margin: 1em 0; }
-.md :deep(h2) { margin: 1.8em 0 .5em; font-size: 1.25rem; }
-/* o título vira âncora: não precisa parecer link */
-.md :deep(h2 a) { color: inherit; text-decoration: none; }
-.md :deep(ul) { padding-left: 1.2em; }
-.md :deep(li) { margin: .4em 0; }
-.md :deep(code) { font-family: var(--mono); font-size: .9em; background: var(--painel); padding: 1px 4px; }
-.md :deep(pre) { margin: 1.2em 0; padding: 16px; overflow-x: auto; background: #17161a !important; color: #ece9e2; box-shadow: var(--fundo); font-size: 13px; line-height: 1.7; }
-.md :deep(pre code) { display: block; width: max-content; min-width: 100%; padding: 0; background: none; font-size: inherit; }
-.md :deep(.line) { display: block; min-height: 1.7em; }
 </style>

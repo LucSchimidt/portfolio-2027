@@ -13,6 +13,18 @@ const posts = (lang: 'en' | 'pt') => defineCollection({
   })
 })
 
+// um projeto = um arquivo .md em content/work/<idioma>/, com o mesmo cuidado
+const projects = (lang: 'en' | 'pt') => defineCollection({
+  type: 'page',
+  source: { include: `work/${lang}/*.md`, prefix: '/work' },
+  schema: z.object({
+    kind: z.string(),
+    problem: z.string(),
+    order: z.number().default(0),
+    draft: z.boolean().default(false)
+  })
+})
+
 export default defineContentConfig({
-  collections: { blog_en: posts('en'), blog_pt: posts('pt') }
+  collections: { blog_en: posts('en'), blog_pt: posts('pt'), work_en: projects('en'), work_pt: projects('pt') }
 })

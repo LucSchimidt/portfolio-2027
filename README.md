@@ -13,6 +13,33 @@ npm run generate   # site estático em .output/public
 Um artigo é um arquivo `.md` em `content/blog/pt/` e outro com o mesmo nome em `content/blog/en/`.
 `draft: true` no cabeçalho mostra a marca de rascunho.
 
+## Projetos
+
+Um projeto é um arquivo `.md` em `content/work/pt/` e outro com o mesmo nome em `content/work/en/`.
+O nome do arquivo vira o endereço. Cabeçalho:
+
+```
+---
+title: Nome do projeto
+kind: Micro-SaaS
+problem: "Uma ou duas frases sobre o problema."
+order: 1
+draft: false
+---
+```
+
+O texto abaixo do cabeçalho aparece na aba da solução e aceita Markdown.
+
+## Currículo
+
+Editar `cv/resume-en.html` ou `cv/curriculo-pt.html` e gerar o PDF com o Edge (exemplo em português):
+
+```
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless --no-pdf-header-footer "--print-to-pdf=$PWD\public\cv\lucas-schimidt-curriculo-pt.pdf" "$PWD\cv\curriculo-pt.html"
+```
+
+Em inglês: `cv\resume-en.html` para `public\cv\lucas-schimidt-resume-en.pdf`.
+
 ## Publicação (Cloudflare Workers)
 
 Com o repositório ligado em Workers Builds, cada push na `main` publica o site.

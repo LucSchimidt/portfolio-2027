@@ -4,17 +4,19 @@ usePageMeta(() => t.value.nav.work)
 
 const localePath = useLocalePath()
 const { locale } = useI18n()
-const items = computed(() => t.value.work.items)
+const { data } = await useProjects()
+const items = computed(() => data.value ?? [])
 const current = useState('crate', () => 0)
-const selected = computed(() => items.value[current.value]!)
+const selected = computed(() => items.value[current.value] ?? items.value[0])
 const pathOf = (slug: string) => localePath(`/work/${slug}`)
 
 const preview = computed(() => {
   const p = selected.value
+  if (!p) return ''
   const pt = locale.value === 'pt'
   return [
     `export default {`,
-    `  ${pt ? 'nome' : 'name'}: '${p.name}',`,
+    `  ${pt ? 'nome' : 'name'}: '${p.title.replaceAll("'", '’')}',`,
     `  ${pt ? 'tipo' : 'type'}: '${p.kind}',`,
     `  ${pt ? 'problema' : 'problem'}: '${p.problem.replaceAll("'", '’')}'`,
     '}'
@@ -44,7 +46,7 @@ function focused(e: FocusEvent, i: number) {
                 :href="href" :class="{ on: i === current }" :aria-current="i === current ? 'true' : undefined"
                 @click="pick($event, i); navigate($event)" @focus="focused($event, i)"
               >
-                <FloppyDisk :name="p.name" :index="i" />
+                <FloppyDisk :name="p.title" :index="i" />
                 <span>{{ p.slug }}</span>
               </a>
             </NuxtLink>
@@ -52,7 +54,7 @@ function focused(e: FocusEvent, i: number) {
         </ul>
       </OsWindow>
 
-      <OsWindow class="peek" :title="`${selected.slug}.ts`" :status="selected.draft ? t.work.placeholder : undefined" :style="{ viewTransitionName: `win-${selected.slug}` }">
+      <OsWindow v-if="selected" class="peek" :title="`${selected.slug}.ts`" :status="selected.draft ? t.work.placeholder : undefined" :style="{ viewTransitionName: `win-${selected.slug}` }">
         <div aria-live="polite">
           <CodeView :key="selected.slug + locale" :code="preview" typed />
         </div>
