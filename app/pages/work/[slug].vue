@@ -58,7 +58,8 @@ const next = computed(() => items.value[(index.value + 1) % items.value.length]!
 <style scoped>
 .back { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; }
 .top { display: flex; align-items: center; gap: clamp(16px, 4vw, 32px); }
-.disk { flex: none; width: clamp(96px, 24vw, 160px); }
+/* dois seletores: no build o CSS do FloppyDisk vem depois e venceria um só */
+.top .disk { flex: none; width: clamp(96px, 24vw, 160px); }
 .name { display: grid; gap: 8px; min-width: 0; }
 h1 { font-size: clamp(1.75rem, 7vw, 3rem); font-weight: 800; }
 .cover :deep(.os-body) { padding: 4px; }

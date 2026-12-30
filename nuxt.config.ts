@@ -19,7 +19,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-      meta: [{ name: 'theme-color', content: '#dedcd6' }]
+      // o site já tem as duas línguas: o tradutor do Chrome desfazia a troca de idioma
+      htmlAttrs: { translate: 'no' },
+      meta: [{ name: 'theme-color', content: '#dedcd6' }, { name: 'google', content: 'notranslate' }]
     }
   },
   i18n: {
