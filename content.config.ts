@@ -19,6 +19,7 @@ const projects = (lang: 'en' | 'pt') => defineCollection({
   source: { include: `work/${lang}/*.md`, prefix: '/work' },
   schema: z.object({
     kind: z.string(),
+    cover: z.string().optional(),
     problem: z.string(),
     order: z.number().default(0),
     draft: z.boolean().default(false)

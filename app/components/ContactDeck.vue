@@ -8,8 +8,10 @@ defineProps<{ t: typeof site.en }>()
     <PageHead :path="t.nav.contact" :title="t.contact.title" :intro="t.contact.text" />
     <div class="row">
       <a class="btn btn-primary" :href="contact.linkedin" rel="noopener">{{ t.contact.linkedin }}</a>
+      <a class="btn" :href="`mailto:${contact.email}`">{{ t.contact.email }}</a>
       <a class="btn" :href="contact.github" rel="noopener">{{ t.contact.github }}</a>
     </div>
+    <p class="address muted">{{ contact.email }}</p>
     <OsWindow class="steps" title="README.txt">
       <h2>{{ t.contact.stepsTitle }}</h2>
       <ol>
@@ -23,6 +25,7 @@ defineProps<{ t: typeof site.en }>()
 </template>
 
 <style scoped>
+.address { margin-top: -12px; font: 400 13px var(--mono); overflow-wrap: anywhere; }
 .steps { max-width: 720px; }
 ol { margin: 0; padding: 0; list-style: none; }
 li { display: flex; gap: 16px; padding-block: 16px; border-bottom: 1px dashed var(--filete); }

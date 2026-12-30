@@ -29,6 +29,10 @@ const next = computed(() => items.value[(index.value + 1) % items.value.length]!
       </div>
     </div>
 
+    <OsWindow v-if="project.cover" class="cover" :title="`${project.slug}.bmp`">
+      <img :src="project.cover" width="1280" height="480" alt="">
+    </OsWindow>
+
     <OsWindow :title="`${project.slug}/README`" :style="{ viewTransitionName: `win-${project.slug}` }">
       <div class="tabs">
         <button v-for="s in (['a', 'b'] as const)" :key="s" type="button" class="btn" :aria-pressed="tab === s" @click="tab = s">
@@ -57,6 +61,8 @@ const next = computed(() => items.value[(index.value + 1) % items.value.length]!
 .disk { flex: none; width: clamp(96px, 24vw, 160px); }
 .name { display: grid; gap: 8px; min-width: 0; }
 h1 { font-size: clamp(1.75rem, 7vw, 3rem); font-weight: 800; }
+.cover :deep(.os-body) { padding: 4px; }
+.cover img { display: block; width: 100%; height: auto; box-shadow: var(--fundo); image-rendering: pixelated; }
 .tabs { display: flex; flex-wrap: wrap; gap: 3px; }
 .doc { display: grid; gap: 10px; align-content: start; min-height: 14rem; padding: clamp(16px, 3vw, 32px); background: var(--papel); box-shadow: var(--fundo); }
 .doc p { max-width: 44em; font-size: 1.0625rem; }

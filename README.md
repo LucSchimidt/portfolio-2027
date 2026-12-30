@@ -23,10 +23,14 @@ O nome do arquivo vira o endereço. Cabeçalho:
 title: Nome do projeto
 kind: Micro-SaaS
 problem: "Uma ou duas frases sobre o problema."
+cover: /work/nome-do-arquivo.svg
 order: 1
 draft: false
 ---
 ```
+
+A capa é opcional e fica em `public/work/` (proporção 8:3). As atuais são desenhos gerados por
+`node scripts/covers.mjs`; uma captura de tela real pode substituir qualquer uma.
 
 O texto abaixo do cabeçalho aparece na aba da solução e aceita Markdown.
 

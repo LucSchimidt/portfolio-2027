@@ -1,6 +1,7 @@
 // Todo o texto do site fica aqui. Cada idioma tem a própria copy, não é tradução literal.
 
 export const contact = {
+  email: 'contact@lucasschimidt.com',
   linkedin: 'https://www.linkedin.com/in/lucas-schimidt/',
   github: 'https://github.com/LucSchimidt'
 }
@@ -59,14 +60,14 @@ const en = {
     title: 'About',
     careerFile: 'career.txt',
     cv: { label: 'Download résumé', href: '/cv/lucas-schimidt-resume-en.pdf' },
-    text: 'I have been writing software professionally since 2021, for companies in Brazil and clients in the United States, Europe and South Africa. I care about organisation as much as code.',
+    text: 'I have been writing software professionally since 2020, for companies in Brazil and clients in the United States, Europe and South Africa. I care about organisation as much as code.',
     more: 'I started on front-end work, spent a year and a half deep in databases and legacy code, then moved to full-stack products. Today I build AI features and look after the cloud they run on.',
     jobs: [
       { when: '2025 – now', where: 'Deelan AI', role: 'Senior Software Engineer', text: 'AI features for a multi-tenant training platform. GCP infrastructure on Cloud Run and the weekly release pipeline.' },
       { when: '2023 – now', where: 'Upwork', role: 'Freelance Full-Stack Developer', text: 'End-to-end web solutions for international clients, including AI API integrations.' },
       { when: '2024 – 2025', where: 'Grupo SOITIC', role: 'Full-Stack Developer', text: 'Digital products with Next.js and NestJS, third-party integrations and hosting on GCP.' },
       { when: '2021 – 2023', where: 'Napp Solutions', role: 'Development Analyst', text: 'Refactoring in Python and C#, and SQL work across more than 200 databases.' },
-      { when: '2021', where: 'Tewyx', role: 'Front-end Developer', text: 'Design and front end of an e-learning platform.' }
+      { when: '2020', where: 'Tewyx', role: 'Front-end Developer', text: 'Design and front end of an e-learning platform.' }
     ],
     infraTitle: 'Infrastructure on GCP',
     infra: [
@@ -96,12 +97,13 @@ const en = {
     title: 'Let’s talk',
     text: 'Tell me what you need to build. I reply in English or Portuguese.',
     linkedin: 'Message on LinkedIn',
+    email: 'Send an email',
     github: 'GitHub',
     stepsTitle: 'How it goes',
     steps: [
-      ['You tell me', 'The problem, who it affects and what you already have.'],
-      ['I map it', 'I come back with questions, then a scope and a proposal.'],
-      ['We build', 'In small deliveries you can try, until it is in production.']
+      ['Message', 'You describe what you need and what already exists.'],
+      ['Proposal', 'I ask what is missing and send the scope and the price.'],
+      ['Development', 'I deliver in parts, and you test each one.']
     ]
   }
 }
@@ -153,14 +155,14 @@ const pt: typeof en = {
     title: 'Sobre',
     careerFile: 'carreira.txt',
     cv: { label: 'Baixar currículo', href: '/cv/lucas-schimidt-curriculo-pt.pdf' },
-    text: 'Trabalho com software desde 2021, para empresas no Brasil e clientes nos Estados Unidos, Europa e África do Sul. Levo organização tão a sério quanto código.',
+    text: 'Trabalho com software desde 2020, para empresas no Brasil e clientes nos Estados Unidos, Europa e África do Sul. Levo organização tão a sério quanto código.',
     more: 'Comecei no front-end, passei um ano e meio mergulhado em bancos de dados e código antigo e depois fui para produtos completos. Hoje construo recursos de IA e cuido da nuvem onde eles rodam.',
     jobs: [
       { when: '2025 – hoje', where: 'Deelan AI', role: 'Engenheiro de Software Sênior', text: 'Recursos de IA em uma plataforma de treinamento multiempresa. Infraestrutura GCP com Cloud Run e publicação semanal.' },
       { when: '2023 – hoje', where: 'Upwork', role: 'Desenvolvedor Full-Stack freelancer', text: 'Soluções web completas para clientes de fora, com integração de APIs de IA.' },
       { when: '2024 – 2025', where: 'Grupo SOITIC', role: 'Desenvolvedor Full-Stack', text: 'Produtos digitais com Next.js e NestJS, integrações e hospedagem no GCP.' },
       { when: '2021 – 2023', where: 'Napp Solutions', role: 'Analista de Desenvolvimento', text: 'Refatoração em Python e C# e trabalho com SQL em mais de 200 bancos de dados.' },
-      { when: '2021', where: 'Tewyx', role: 'Desenvolvedor Front-end', text: 'Design e front-end de uma plataforma de ensino.' }
+      { when: '2020', where: 'Tewyx', role: 'Desenvolvedor Front-end', text: 'Design e front-end de uma plataforma de ensino.' }
     ],
     infraTitle: 'Infraestrutura no GCP',
     infra: [
@@ -190,12 +192,13 @@ const pt: typeof en = {
     title: 'Vamos conversar',
     text: 'Me conte o que você precisa construir.',
     linkedin: 'Chamar no LinkedIn',
+    email: 'Mandar e-mail',
     github: 'GitHub',
     stepsTitle: 'Como funciona',
     steps: [
-      ['Você conta', 'O problema, quem sofre com ele e o que já existe.'],
-      ['Eu desenho', 'Volto com perguntas e depois com escopo e proposta.'],
-      ['A gente constrói', 'Em entregas pequenas, que dá para testar, até ir para produção.']
+      ['Mensagem', 'Você descreve o que precisa e o que já existe.'],
+      ['Proposta', 'Pergunto o que faltar e envio o escopo e o valor.'],
+      ['Desenvolvimento', 'Entrego em partes, e você testa cada uma.']
     ]
   }
 }

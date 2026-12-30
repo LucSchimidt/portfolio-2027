@@ -1,13 +1,16 @@
 ---
 title: Gamertag
 kind: Micro-SaaS
-problem: "Quem joga tem os dados espalhados em várias plataformas."
-order: 1
+problem: "Quem joga em mais de uma plataforma deixa a própria história espalhada: cada uma guarda um nome, um perfil e um pedaço das conquistas."
+cover: /work/gamertag.svg
+order: 4
 draft: true
 ---
 
-Um perfil público que reúne tudo.
+A proposta do Gamertag é um perfil público que reúne essas informações em um lugar só: um endereço para compartilhar, em vez de várias contas para mostrar uma por uma.
 
-## Resultado
+## A ideia em três pontos
 
-A escrever.
+- **Reunir:** os dados que hoje ficam separados por plataforma.
+- **Mostrar:** um perfil público, feito para ser compartilhado.
+- **Manter simples:** um micro-SaaS que resolve uma coisa só.
