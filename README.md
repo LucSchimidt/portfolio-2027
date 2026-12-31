@@ -8,31 +8,13 @@ npm run dev
 npm run generate   # site estático em .output/public
 ```
 
-## Blog
+## Projetos e blog
 
-Um artigo é um arquivo `.md` em `content/blog/pt/` e outro com o mesmo nome em `content/blog/en/`.
-`draft: true` no cabeçalho mostra a marca de rascunho.
+Ficam em outro repositório, o `portfolio-content` (privado), com o formato dos arquivos e as regras de escrita.
 
-## Projetos
-
-Um projeto é um arquivo `.md` em `content/work/pt/` e outro com o mesmo nome em `content/work/en/`.
-O nome do arquivo vira o endereço. Cabeçalho:
-
-```
----
-title: Nome do projeto
-kind: Micro-SaaS
-problem: "Uma ou duas frases sobre o problema."
-cover: /work/nome-do-arquivo.svg
-order: 1
-draft: false
----
-```
-
-A capa é opcional e fica em `public/work/` (proporção 8:3). As atuais são desenhos gerados por
-`node scripts/covers.mjs`; uma captura de tela real pode substituir qualquer uma.
-
-O texto abaixo do cabeçalho aparece na aba da solução e aceita Markdown.
+- `npm run dev` lê direto da pasta `../portfolio-content`, com os rascunhos.
+- `npm run generate` prepara a pasta `.content/` sem os rascunhos: baixa o repositório se houver
+  `CONTENT_TOKEN`, ou copia a pasta vizinha se não houver.
 
 ## Currículo
 
@@ -50,5 +32,8 @@ Com o repositório ligado em Workers Builds, cada push na `main` publica o site.
 
 - Build command: `npm run generate`
 - Deploy command: `npx wrangler deploy`
+- Segredo de build `CONTENT_TOKEN`: token do GitHub só com leitura do `portfolio-content`
+
+Um push no `portfolio-content` também publica: ele chama o deploy hook da Cloudflare.
 
 A configuração fica em `wrangler.jsonc`.

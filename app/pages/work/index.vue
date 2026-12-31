@@ -37,7 +37,8 @@ function focused(e: FocusEvent, i: number) {
 <template>
   <section class="wrap page">
     <PageHead :path="t.work.side" :title="t.work.title" :intro="t.work.intro" />
-    <div class="cols">
+    <OsWindow v-if="!items.length" :title="`A:\\${t.work.side}`"><p>{{ t.work.empty }}</p></OsWindow>
+    <div v-else class="cols">
       <OsWindow :title="`A:\\${t.work.side}`" :status="t.crate.hint">
         <ul class="disks">
           <li v-for="(p, i) in items" :key="p.slug">

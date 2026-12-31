@@ -51,7 +51,7 @@ const next = computed(() => items.value[(index.value + 1) % items.value.length]!
       </div>
     </OsWindow>
 
-    <NuxtLink class="btn next" :to="localePath(`/work/${next.slug}`)">{{ next.title }} ▶▶</NuxtLink>
+    <NuxtLink v-if="items.length > 1" class="btn next" :to="localePath(`/work/${next.slug}`)">{{ next.title }} ▶▶</NuxtLink>
   </article>
 </template>
 

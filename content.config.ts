@@ -1,10 +1,11 @@
 import { defineCollection, defineContentConfig } from '@nuxt/content'
 import { z } from 'zod'
+import { contentDir as cwd } from './content.dir'
 
-// um artigo = um arquivo .md em content/blog/<idioma>/; o mesmo nome nos dois idiomas
+// um artigo = um arquivo .md em blog/<idioma>/; o mesmo nome nos dois idiomas
 const posts = (lang: 'en' | 'pt') => defineCollection({
   type: 'page',
-  source: { include: `blog/${lang}/*.md`, prefix: '/blog' },
+  source: { cwd, include: `blog/${lang}/*.md`, prefix: '/blog' },
   schema: z.object({
     tag: z.string(),
     date: z.string(),
@@ -13,10 +14,10 @@ const posts = (lang: 'en' | 'pt') => defineCollection({
   })
 })
 
-// um projeto = um arquivo .md em content/work/<idioma>/, com o mesmo cuidado
+// um projeto = um arquivo .md em work/<idioma>/, com o mesmo cuidado
 const projects = (lang: 'en' | 'pt') => defineCollection({
   type: 'page',
-  source: { include: `work/${lang}/*.md`, prefix: '/work' },
+  source: { cwd, include: `work/${lang}/*.md`, prefix: '/work' },
   schema: z.object({
     kind: z.string(),
     cover: z.string().optional(),

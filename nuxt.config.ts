@@ -1,3 +1,5 @@
+import { contentDir } from './content.dir'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-29',
   modules: ['@nuxtjs/i18n', '@nuxt/content'],
@@ -34,5 +36,9 @@ export default defineNuxtConfig({
     ],
     detectBrowserLanguage: false
   },
-  nitro: { prerender: { crawlLinks: true, routes: ['/', '/pt'] } }
+  nitro: {
+    prerender: { crawlLinks: true, routes: ['/', '/pt'] },
+    // media/work/x.svg do portfolio-content vira /work/x.svg
+    publicAssets: [{ dir: `${contentDir}/media`, baseURL: '/' }]
+  }
 })

@@ -15,7 +15,8 @@ const file = (path: string) => `${path.split('/').pop()}.md`
   <section class="wrap page">
     <PageHead :path="t.nav.blog" :title="t.blog.title" :intro="t.blog.intro" />
     <OsWindow title="docs/" :status="`${posts?.length ?? 0} .md`">
-      <ul class="docs">
+      <p v-if="!posts?.length">{{ t.blog.empty }}</p>
+      <ul v-else class="docs">
         <li v-for="p in posts" :key="p.path">
           <NuxtLink :to="localePath(p.path)">
             <span class="icon" aria-hidden="true">MD</span>

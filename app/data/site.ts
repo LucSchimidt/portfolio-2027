@@ -54,6 +54,7 @@ const en = {
     intro: 'Each project is a floppy disk. Inside, the problem and what I did about it.',
     side: 'projects',
     placeholder: 'Placeholder',
+    empty: 'No disks in the drive yet. The first projects are on their way.',
     labels: { problem: 'Problem', solution: 'What I did' }
   },
   about: {
@@ -90,6 +91,7 @@ const en = {
     intro: 'Notes from the workbench: what I learn building AI features and running them in the cloud.',
     issue: 'Issue 01',
     soon: 'Draft',
+    empty: 'Nothing here yet. The first notes are on their way.',
     back: 'Back to docs/',
     read: 'Read'
   },
@@ -149,6 +151,7 @@ const pt: typeof en = {
     intro: 'Cada projeto é um disquete. Dentro, o problema e o que fiz a respeito.',
     side: 'projetos',
     placeholder: 'Provisório',
+    empty: 'Nenhum disquete no drive ainda. Os primeiros projetos estão a caminho.',
     labels: { problem: 'Problema', solution: 'O que fiz' }
   },
   about: {
@@ -185,6 +188,7 @@ const pt: typeof en = {
     intro: 'Anotações de bancada: o que aprendo construindo recursos de IA e rodando isso na nuvem.',
     issue: 'Edição 01',
     soon: 'Rascunho',
+    empty: 'Nada por aqui ainda. As primeiras anotações estão a caminho.',
     back: 'Voltar para docs/',
     read: 'Ler'
   },
